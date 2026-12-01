@@ -1,0 +1,37 @@
+{"id":"q01","split":"dev","q":"What does verification testing relate back to?","doc":"nasa-sehb","must":["verification testing relates back to the approved requirements"]}
+{"id":"q02","split":"test","q":"What does validation testing relate back to, and under what conditions is it conducted?","doc":"nasa-sehb","must":["validation relates back to the conops","realistic conditions"]}
+{"id":"q03","split":"dev","q":"Which technology readiness level is typically required before a technology is integrated into a systems engineering process?","doc":"nasa-sehb","must":["trl of 6"]}
+{"id":"q04","split":"test","q":"What are the two top-level phases of a NASA program or project life cycle?","doc":"nasa-pmhb","must":["formulation and implementation"]}
+{"id":"q05","split":"dev","q":"What are the objectives of the Critical Design Review for a program?","doc":"nasa-pmhb","must":["integrity of the program integrated design"]}
+{"id":"q06","split":"test","q":"How does the project management handbook define margins?","doc":"nasa-pmhb","must":["allowances carried in budget"]}
+{"id":"q07","split":"dev","q":"What efficiency do solar cells used on SmallSats and CubeSats typically reach?","doc":"nasa-soa","must":["efficiencies over 32%"]}
+{"id":"q08","split":"test","q":"What is the theoretical efficiency limit of an infinite-junction solar cell in concentrated sunlight?","doc":"nasa-soa","must":["86.6%"]}
+{"id":"q09","split":"dev","q":"What specific energy do the Samsung 50E and LG M50 21700 cells offer?","doc":"nasa-soa","must":["262 wh kg-1"]}
+{"id":"q10","split":"test","q":"What form factor is a CubeSat unit based on?","doc":"nasa-soa","must":["10 cm square cube"]}
+{"id":"q11","split":"dev","q":"What pointing knowledge do state-of-the-art star trackers provide?","doc":"nasa-soa","must":["8 arcsec pointing knowledge"]}
+{"id":"q12","split":"test","q":"What position accuracy is listed for GPS receivers in the small spacecraft GNC table?","doc":"nasa-soa","must":["gps receivers 1.5 m"]}
+{"id":"q13","split":"dev","q":"What accuracy do sun sensors have in the state-of-the-art GNC table?","doc":"nasa-soa","must":["sun sensors 0.1"]}
+{"id":"q14","split":"test","q":"How does the radiation handbook define total ionizing dose effects?","doc":"nasa-eee","must":["gradual degradation of a component over time"]}
+{"id":"q15","split":"dev","q":"Which NPR revision introduced Risk-Informed Decision Making as a complement to Continuous Risk Management?","doc":"nasa-rmhb","must":["introduced risk-informed decision"]}
+{"id":"q16","split":"test","q":"What does the systems engineering handbook say to do when a requirement value is not yet known?","doc":"nasa-sehb","must":["to be resolved"]}
+{"id":"q17","split":"dev","q":"What is the purpose of a Preliminary Design Review?","doc":"nasa-sehb","must":["preliminary design meets all system requirements with acceptable risk"]}
+{"id":"q18","split":"test","q":"What is the Mission Concept Review held to evaluate?","doc":"nasa-pmhb","must":["evaluate the feasibility of the proposed mission concept"]}
+{"id":"q19","split":"dev","q":"What example IRTL value results from an ARTL of 10 percent in the risk handbook's worked example?","doc":"nasa-rmhb","must":["2.22%"]}
+{"id":"q20","split":"test","q":"What is the peak torque range of reaction wheels in the state-of-the-art table?","doc":"nasa-soa","must":["0.00023"]}
+{"id":"q21","split":"dev","q":"What should the rationale of a requirement include?","doc":"nasa-sehb","must":["reason for the requirement"]}
+{"id":"q22","split":"test","q":"What design criteria does the radiation handbook set for single event latchup and gate rupture?","doc":"nasa-eee","must":["elimination of sel or single event gate rupture"]}
+{"id":"q23","split":"dev","q":"What joint confidence level must be demonstrated at each review under NPR 7120.5?","doc":"nasa-rmhb","must":["at least 70%"]}
+{"id":"q24","split":"test","q":"What downlink rate did the ISARA CubeSat demonstrate in Ka-band?","doc":"nasa-soa","must":["over 100 mbps"]}
+{"id":"q25","split":"dev","q":"What is a Single Event Functional Interrupt?","doc":"nasa-eee","must":["computer processor becoming stuck"]}
+{"id":"q26","split":"test","q":"Who is the Decision Authority for Category 1 projects?","doc":"nasa-pmhb","must":["nasa associate administrator"]}
+{"id":"q27","split":"dev","q":"How many payload slots does the ESPA ring provide and what mass can each carry?","doc":"nasa-soa","must":["six payload slots of up to 180 kg"]}
+{"id":"q28","split":"test","q":"What spacecraft pair did the MarCO mission use as a communications relay for InSight?","doc":"nasa-soa","must":["two twin cubesats"]}
+{"id":"q30","split":"test","q":"What is the difference between verification tests and validation tests in terms of who performs them and where?","doc":"nasa-sehb","must":["controlled environment"]}
+{"id":"u01","split":"dev","q":"What payload capacity does SpaceX Starship have to low Earth orbit?","doc":null,"must":[]}
+{"id":"u02","split":"test","q":"Which ECSS standard covers software dependability requirements?","doc":null,"must":[]}
+{"id":"u03","split":"dev","q":"When is the Artemis III crewed lunar landing scheduled?","doc":null,"must":[]}
+{"id":"u04","split":"test","q":"When did the Soyuz-5 rocket make its first flight?","doc":null,"must":[]}
+{"id":"u05","split":"dev","q":"What is the best recipe for koshari?","doc":null,"must":[]}
+{"id":"u06","split":"test","q":"What is the budget of the Indian Space Research Organisation for 2026?","doc":null,"must":[]}
+{"id":"u07","split":"dev","q":"Who won the 2022 FIFA World Cup?","doc":null,"must":[]}
+{"id":"u08","split":"test","q":"What is the CNSA Tiangong station orbital inclination?","doc":null,"must":[]}

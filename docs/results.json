@@ -1,0 +1,96 @@
+{
+  "questions": {
+    "dev": 18,
+    "test": 19
+  },
+  "retrieval": {
+    "dev": [
+      {
+        "mode": "bm25",
+        "n": 14,
+        "hit@1": 0.7142857142857143,
+        "hit@5": 1.0,
+        "mrr@5": 0.8452380952380952,
+        "median_ms": 0.0010949999023068813
+      },
+      {
+        "mode": "dense",
+        "n": 14,
+        "hit@1": 0.7857142857142857,
+        "hit@5": 0.9285714285714286,
+        "mrr@5": 0.8571428571428571,
+        "median_ms": 0.0008250000291809556
+      },
+      {
+        "mode": "hybrid",
+        "n": 14,
+        "hit@1": 0.7857142857142857,
+        "hit@5": 0.9285714285714286,
+        "mrr@5": 0.8452380952380952,
+        "median_ms": 0.0007600000344609725
+      },
+      {
+        "mode": "rerank",
+        "n": 14,
+        "hit@1": 0.8571428571428571,
+        "hit@5": 1.0,
+        "mrr@5": 0.9285714285714286,
+        "median_ms": 0.0009350000027552596
+      }
+    ],
+    "test": [
+      {
+        "mode": "bm25",
+        "n": 15,
+        "hit@1": 0.7333333333333333,
+        "hit@5": 0.9333333333333333,
+        "mrr@5": 0.8055555555555556,
+        "median_ms": 0.0009399998361914186
+      },
+      {
+        "mode": "dense",
+        "n": 15,
+        "hit@1": 0.6,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.7111111111111111,
+        "median_ms": 0.0008800000159681076
+      },
+      {
+        "mode": "hybrid",
+        "n": 15,
+        "hit@1": 0.7333333333333333,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.8,
+        "median_ms": 0.0007999999525054591
+      },
+      {
+        "mode": "rerank",
+        "n": 15,
+        "hit@1": 0.7333333333333333,
+        "hit@5": 0.9333333333333333,
+        "mrr@5": 0.8333333333333334,
+        "median_ms": 0.0008600000001024455
+      }
+    ]
+  },
+  "abstention_dev": {
+    "threshold": 3.0702731609344482,
+    "answered_when_answerable": 1.0,
+    "abstained_when_unanswerable": 0.75,
+    "n_answerable": 14,
+    "n_unanswerable": 4
+  },
+  "abstention_test": {
+    "threshold": 3.0702731609344482,
+    "answered_when_answerable": 0.9333333333333333,
+    "abstained_when_unanswerable": 1.0,
+    "n_answerable": 15,
+    "n_unanswerable": 4
+  },
+  "faithfulness_test": {
+    "n": 15,
+    "answered": 14,
+    "gold_fact_in_citations": 14,
+    "answer_segments_verbatim_in_citations": 14
+  }
+}

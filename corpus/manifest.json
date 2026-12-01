@@ -1,0 +1,9 @@
+{
+  "documents": [
+    {"id": "nasa-sehb", "title": "NASA Systems Engineering Handbook (SP-2016-6105 Rev2)", "file": "nasa-systems-engineering-handbook.pdf", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"},
+    {"id": "nasa-pmhb", "title": "NASA Space Flight Program and Project Management Handbook", "file": "nasa-program-project-management-handbook.pdf", "url": "https://ntrs.nasa.gov/api/citations/20220009501/downloads/PM%20Handbook_June%202024.pdf"},
+    {"id": "nasa-rmhb", "title": "NASA Risk Management Handbook, Version 2.0, Part 1", "file": "nasa-risk-management-handbook-v2-part1.pdf", "url": "https://ntrs.nasa.gov/api/citations/20240014019/downloads/SP-20240014019.pdf"},
+    {"id": "nasa-soa", "title": "State-of-the-Art of Small Spacecraft Technology (2025)", "file": "nasa-soa-small-spacecraft-2025.pdf", "url": "https://ntrs.nasa.gov/api/citations/20250000142/downloads/SOA%202025_Final.pdf"},
+    {"id": "nasa-eee", "title": "High Energy/LET Radiation EEE Parts Certification Handbook", "file": "nasa-radiation-eee-parts-handbook.pdf", "url": "https://ntrs.nasa.gov/api/citations/20120009540/downloads/20120009540.pdf"}
+  ]
+}

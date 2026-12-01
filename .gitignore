@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+build/
+corpus/raw/
+.pytest_cache/

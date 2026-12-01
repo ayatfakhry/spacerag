@@ -1,0 +1,4 @@
+build
+corpus/raw
+.git
+__pycache__
