@@ -1,4 +1,4 @@
-"""Run the full evaluation and write docs/results.json and docs/results.md."""
+"""Run the full evaluation and write docs/results.json."""
 import json
 import pathlib
 import sys
