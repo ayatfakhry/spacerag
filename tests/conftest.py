@@ -1,3 +1,5 @@
+import zlib
+
 import numpy as np
 import pytest
 
@@ -19,10 +21,12 @@ class StubEmbedder:
         return self.vec(q)
 
     @staticmethod
-    def vec(text, dim=64):
+    def vec(text, dim=512):
+        # zlib.crc32 is stable across processes; Python's hash() is randomized
+        # per process, which made the dense-mode tests flaky.
         v = np.zeros(dim, dtype=np.float32)
         for w in text.lower().split():
-            v[hash(w.strip(".,?")) % dim] += 1
+            v[zlib.crc32(w.strip(".,?").encode()) % dim] += 1
         n = np.linalg.norm(v)
         return v / n if n else v
 
