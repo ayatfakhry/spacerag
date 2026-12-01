@@ -14,8 +14,9 @@ from spacerag.ingest import build_chunks, save_chunks  # noqa: E402
 
 def main() -> None:
     start = time.time()
-    chunks = build_chunks(ROOT / "corpus" / "manifest.json", ROOT / "corpus" / "raw")
-    build = ROOT / "build"
+    contextual = "--contextual" in sys.argv
+    chunks = build_chunks(ROOT / "corpus" / "manifest.json", ROOT / "corpus" / "raw", contextual=contextual)
+    build = ROOT / ("build_ctx" if contextual else "build")
     save_chunks(chunks, build / "chunks.jsonl")
     print(f"{len(chunks)} chunks in {time.time() - start:.0f}s; embedding...")
     embedder = Embedder()
@@ -25,7 +26,7 @@ def main() -> None:
     for n, lo in enumerate(range(0, len(chunks), size)):
         part = parts / f"{n:04d}.npy"
         if not part.exists():
-            np.save(part, embedder.encode_passages([c.text for c in chunks[lo : lo + size]]))
+            np.save(part, embedder.encode_passages([c.indexed_text for c in chunks[lo : lo + size]]))
             print(f"slice {n} done ({time.time() - start:.0f}s)", flush=True)
     emb = np.concatenate([np.load(f) for f in sorted(parts.glob("*.npy"))])
     assert len(emb) == len(chunks)

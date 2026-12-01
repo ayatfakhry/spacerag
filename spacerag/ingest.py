@@ -17,6 +17,11 @@ class Chunk:
     doc_title: str
     page: int  # 1-based PDF page index
     text: str
+    context: str = ""  # "document title > nearest section heading", used only for indexing
+
+    @property
+    def indexed_text(self) -> str:
+        return f"{self.context}\n{self.text}" if self.context else self.text
 
 
 def extract_pages(pdf: pathlib.Path) -> list[str]:
@@ -68,19 +73,36 @@ def chunk_page(text: str, *, target_words: int = 170, overlap_words: int = 40) -
     return chunks
 
 
-def build_chunks(manifest_path: pathlib.Path, raw_dir: pathlib.Path) -> list[Chunk]:
+_HEADING = re.compile(r"^(?:Appendix [A-Z]\b[:.]?|\d{1,2}(?:\.\d{1,2}){0,3}\.?)\s+[A-Z][^.!?]{3,90}$")
+
+
+def last_heading(raw_page: str, current: str) -> str:
+    """Return the last numbered section heading on the page (for example '4.3 Verification'), else current."""
+    for line in raw_page.splitlines():
+        line = line.strip()
+        if _HEADING.match(line) and not re.search(r"\.{4,}|\d\s*$", line):
+            lead = re.match(r"\d{1,2}", line)
+            if lead is None or int(lead.group()) <= 15:  # rejects table values like "62.5 DMIPS"
+                current = line
+    return current
+
+
+def build_chunks(manifest_path: pathlib.Path, raw_dir: pathlib.Path, contextual: bool = False) -> list[Chunk]:
     manifest = json.loads(manifest_path.read_text())
     chunks: list[Chunk] = []
     for doc in manifest["documents"]:
         pdf = raw_dir / doc["file"]
         if not pdf.exists():
             raise FileNotFoundError(f"{pdf} missing; run scripts/fetch_corpus.py")
+        heading = ""
         for page_no, raw in enumerate(extract_pages(pdf), start=1):
+            heading = last_heading(raw, heading)
+            ctx = f"{doc['title']} > {heading}" if contextual and heading else (doc["title"] if contextual else "")
             page = clean_page(raw)
             if is_low_value(page):
                 continue
             for i, piece in enumerate(chunk_page(page)):
-                chunks.append(Chunk(f"{doc['id']}:p{page_no}:{i}", doc["id"], doc["title"], page_no, piece))
+                chunks.append(Chunk(f"{doc['id']}:p{page_no}:{i}", doc["id"], doc["title"], page_no, piece, ctx))
     return chunks
 
 

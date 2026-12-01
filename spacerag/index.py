@@ -123,7 +123,7 @@ class HybridIndex:
     def __init__(self, chunks: list[Chunk], embeddings: np.ndarray | None,
                  embedder: Embedder | None = None, reranker: Reranker | None = None):
         self.chunks = chunks
-        self.bm25 = BM25([c.text for c in chunks])
+        self.bm25 = BM25([c.indexed_text for c in chunks])
         self.embeddings = embeddings
         self._embedder = embedder
         self._reranker = reranker

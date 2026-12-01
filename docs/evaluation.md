@@ -96,3 +96,18 @@ Measured on one CPU core with a 2 GB container, warm models, 10 questions: media
 - Hit criteria use phrase matching, so a correct passage worded differently from the key phrase would be counted as a miss.
 - The default generator quotes text rather than writing an answer. Questions that need synthesis across passages (for example "how do I mitigate single event latchup?") can come back as an abstention or a partial quote. An optional LLM generator is available (see README) but was only tested with a stub, not scored here.
 - Corpus is five NASA documents, about 4,600 passages. Page numbers are PDF page indexes, not printed page labels.
+
+## Experiment: contextual chunk headers (negative result)
+
+Each passage was indexed with its document title and the nearest numbered section heading in front of it (for example "NASA Systems Engineering Handbook > 6.3 Interface Management"), for both BM25 and the embeddings. The index was rebuilt with `python scripts/build_index.py --contextual` and evaluated on the same held-out questions with the same procedure (`docs/results_contextual.json`).
+
+Held-out (38 answerable questions):
+
+| Retriever | Plain: Hit@1 / MRR@5 | With headers: Hit@1 / MRR@5 |
+|---|---|---|
+| BM25 (lexical) | 0.79 / 0.86 | 0.76 / 0.83 |
+| Dense (bge-small-en-v1.5) | 0.68 / 0.78 | 0.66 / 0.74 |
+| Hybrid (BM25 + dense, RRF) | 0.74 / 0.84 | 0.71 / 0.81 |
+| Hybrid + cross-encoder rerank | 0.79 / 0.88 | 0.79 / 0.88 |
+
+Headers did not help: BM25, dense and hybrid were slightly worse, and the reranked result was unchanged. A likely reason is that heading detection from extracted PDF text is noisy and the headings repeat words already in the passages. The default index therefore stays plain. The option is kept in the code so the result can be reproduced.

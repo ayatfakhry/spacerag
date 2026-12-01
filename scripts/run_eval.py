@@ -15,7 +15,10 @@ from spacerag.index import HybridIndex  # noqa: E402
 from spacerag.ingest import load_chunks  # noqa: E402
 
 
-CACHE = ROOT / "build" / "eval_cache.json"
+import os
+
+BUILD = ROOT / os.environ.get("SPACERAG_BUILD_NAME", "build")
+CACHE = BUILD / "eval_cache.json"
 
 
 def cached_search(index: HybridIndex):
@@ -37,8 +40,8 @@ def cached_search(index: HybridIndex):
 
 
 def main() -> None:
-    chunks = load_chunks(ROOT / "build" / "chunks.jsonl")
-    index = HybridIndex(chunks, np.load(ROOT / "build" / "embeddings.npy"))
+    chunks = load_chunks(BUILD / "chunks.jsonl")
+    index = HybridIndex(chunks, np.load(BUILD / "embeddings.npy"))
     cached_search(index)
     qs = load_questions(ROOT / "eval" / "questions.jsonl")
     dev = [q for q in qs if q["split"] == "dev"]
@@ -58,7 +61,7 @@ def main() -> None:
     out["faithfulness_test2"] = answer_faithfulness(assistant, test2)
     out["faithfulness_test3"] = answer_faithfulness(assistant, test3)
     (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "results.json").write_text(json.dumps(out, indent=2))
+    (ROOT / "docs" / os.environ.get("SPACERAG_RESULTS", "results.json")).write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 
 

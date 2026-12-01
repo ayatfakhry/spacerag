@@ -122,6 +122,24 @@ Measured on one CPU core with a 2 GB container, warm models, 10 questions: media
 - The default generator quotes text rather than writing an answer. Questions that need synthesis across passages (for example "how do I mitigate single event latchup?") can come back as an abstention or a partial quote. An optional LLM generator is available (see README) but was only tested with a stub, not scored here.
 - Corpus is five NASA documents, about 4,600 passages. Page numbers are PDF page indexes, not printed page labels.
 """
+ctx_path = ROOT / "docs" / "results_contextual.json"
+if ctx_path.exists():
+    d_main, d = d, json.loads(ctx_path.read_text())
+    ctx = pooled(HELD)
+    d = d_main
+    md += f"""
+## Experiment: contextual chunk headers (negative result)
+
+Each passage was indexed with its document title and the nearest numbered section heading in front of it (for example "NASA Systems Engineering Handbook > 6.3 Interface Management"), for both BM25 and the embeddings. The index was rebuilt with `python scripts/build_index.py --contextual` and evaluated on the same held-out questions with the same procedure (`docs/results_contextual.json`).
+
+Held-out ({n_held} answerable questions):
+
+| Retriever | Plain: Hit@1 / MRR@5 | With headers: Hit@1 / MRR@5 |
+|---|---|---|
+""" + "\n".join(f"| {NAMES[k]} | {held[k]['hit@1']:.2f} / {held[k]['mrr@5']:.2f} | {ctx[k]['hit@1']:.2f} / {ctx[k]['mrr@5']:.2f} |" for k in ("bm25", "dense", "hybrid", "rerank")) + """
+
+Headers did not help: BM25, dense and hybrid were slightly worse, and the reranked result was unchanged. A likely reason is that heading detection from extracted PDF text is noisy and the headings repeat words already in the passages. The default index therefore stays plain. The option is kept in the code so the result can be reproduced.
+"""
 (ROOT / "docs" / "evaluation.md").write_text(md)
 print({m: {k: round(v, 2) for k, v in r.items()} for m, r in held.items()})
 print("answered_ok", an_ok, "answered", answered, "/", total, "unans", un_ok, "/", un_n)

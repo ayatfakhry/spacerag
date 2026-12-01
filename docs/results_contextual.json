@@ -1,0 +1,192 @@
+{
+  "questions": {
+    "dev": 18,
+    "test": 19,
+    "test2": 13,
+    "test3": 18
+  },
+  "retrieval": {
+    "dev": [
+      {
+        "mode": "bm25",
+        "n": 14,
+        "hit@1": 0.7142857142857143,
+        "hit@5": 0.9285714285714286,
+        "mrr@5": 0.7976190476190477,
+        "median_ms": 0.0013200000239521614
+      },
+      {
+        "mode": "dense",
+        "n": 14,
+        "hit@1": 0.7857142857142857,
+        "hit@5": 0.9285714285714286,
+        "mrr@5": 0.8571428571428571,
+        "median_ms": 0.001009999891721236
+      },
+      {
+        "mode": "hybrid",
+        "n": 14,
+        "hit@1": 0.7857142857142857,
+        "hit@5": 0.9285714285714286,
+        "mrr@5": 0.8452380952380952,
+        "median_ms": 0.00084499993135978
+      },
+      {
+        "mode": "rerank",
+        "n": 14,
+        "hit@1": 0.8571428571428571,
+        "hit@5": 1.0,
+        "mrr@5": 0.9285714285714286,
+        "median_ms": 0.0008549999392926111
+      }
+    ],
+    "test": [
+      {
+        "mode": "bm25",
+        "n": 15,
+        "hit@1": 0.6666666666666666,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.7388888888888889,
+        "median_ms": 0.0010100000054080738
+      },
+      {
+        "mode": "dense",
+        "n": 15,
+        "hit@1": 0.6,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.6911111111111111,
+        "median_ms": 0.0010599999313853914
+      },
+      {
+        "mode": "hybrid",
+        "n": 15,
+        "hit@1": 0.6,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.7222222222222222,
+        "median_ms": 0.0009100001534534385
+      },
+      {
+        "mode": "rerank",
+        "n": 15,
+        "hit@1": 0.7333333333333333,
+        "hit@5": 0.9333333333333333,
+        "mrr@5": 0.8333333333333334,
+        "median_ms": 0.0009000000318337698
+      }
+    ],
+    "test2": [
+      {
+        "mode": "bm25",
+        "n": 10,
+        "hit@1": 0.9,
+        "hit@5": 1.0,
+        "mrr@5": 0.95,
+        "median_ms": 0.000985000042419415
+      },
+      {
+        "mode": "dense",
+        "n": 10,
+        "hit@1": 0.8,
+        "hit@5": 1.0,
+        "mrr@5": 0.875,
+        "median_ms": 0.0008649999472254422
+      },
+      {
+        "mode": "hybrid",
+        "n": 10,
+        "hit@1": 0.9,
+        "hit@5": 1.0,
+        "mrr@5": 0.95,
+        "median_ms": 0.0008250000291809556
+      },
+      {
+        "mode": "rerank",
+        "n": 10,
+        "hit@1": 0.9,
+        "hit@5": 1.0,
+        "mrr@5": 0.95,
+        "median_ms": 0.0007749999895168003
+      }
+    ],
+    "test3": [
+      {
+        "mode": "bm25",
+        "n": 13,
+        "hit@1": 0.7692307692307693,
+        "hit@5": 0.9230769230769231,
+        "mrr@5": 0.8461538461538461,
+        "median_ms": 0.0009100001534534385
+      },
+      {
+        "mode": "dense",
+        "n": 13,
+        "hit@1": 0.6153846153846154,
+        "hit@5": 0.8461538461538461,
+        "mrr@5": 0.6884615384615385,
+        "median_ms": 0.0009600000794307562
+      },
+      {
+        "mode": "hybrid",
+        "n": 13,
+        "hit@1": 0.6923076923076923,
+        "hit@5": 1.0,
+        "mrr@5": 0.8102564102564103,
+        "median_ms": 0.0009100001534534385
+      },
+      {
+        "mode": "rerank",
+        "n": 13,
+        "hit@1": 0.7692307692307693,
+        "hit@5": 1.0,
+        "mrr@5": 0.8846153846153846,
+        "median_ms": 0.0009000000318337698
+      }
+    ]
+  },
+  "abstention_dev": {
+    "threshold": 3.0702731609344482,
+    "answered_when_answerable": 1.0,
+    "abstained_when_unanswerable": 0.75,
+    "n_answerable": 14,
+    "n_unanswerable": 4
+  },
+  "abstention_test": {
+    "threshold": 3.0702731609344482,
+    "answered_when_answerable": 0.9333333333333333,
+    "abstained_when_unanswerable": 1.0,
+    "n_answerable": 15,
+    "n_unanswerable": 4
+  },
+  "abstention_test2": {
+    "threshold": 3.0702731609344482,
+    "answered_when_answerable": 1.0,
+    "abstained_when_unanswerable": 1.0,
+    "n_answerable": 10,
+    "n_unanswerable": 3
+  },
+  "abstention_test3": {
+    "threshold": 3.0702731609344482,
+    "answered_when_answerable": 1.0,
+    "abstained_when_unanswerable": 1.0,
+    "n_answerable": 13,
+    "n_unanswerable": 5
+  },
+  "faithfulness_test": {
+    "n": 15,
+    "answered": 14,
+    "gold_fact_in_citations": 14,
+    "answer_segments_verbatim_in_citations": 14
+  },
+  "faithfulness_test2": {
+    "n": 10,
+    "answered": 10,
+    "gold_fact_in_citations": 10,
+    "answer_segments_verbatim_in_citations": 10
+  },
+  "faithfulness_test3": {
+    "n": 13,
+    "answered": 13,
+    "gold_fact_in_citations": 13,
+    "answer_segments_verbatim_in_citations": 13
+  }
+}
