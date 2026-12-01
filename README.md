@@ -64,6 +64,13 @@ pytest -q                    # 26 tests, no model download needed
 python scripts/run_eval.py   # re-runs the evaluation, writes docs/results.json
 ```
 
+## Known limitations
+
+- Questions with two parts ("what is X and how does Y work") are answered as one query, so the quote usually covers only one part.
+- The default generator quotes passages. It does not summarise or combine facts across documents. The optional LLM path exists but was only tested with a stub.
+- The evaluation set is small (52 answerable, 16 unanswerable questions). Abstention is a score threshold, and it can be wrong on near-domain questions.
+- No hosted deployment is included. The Dockerfile has not been build-tested in this environment.
+
 ## Notes
 
 - ONNX Runtime grows memory quickly with variable-length inputs. The code turns off its CPU arena, and the Dockerfile sets malloc limits, so the service stays near 500 MB.
