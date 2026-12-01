@@ -34,16 +34,19 @@ def single(split):
     return {r["mode"]: r for r in d["retrieval"][split]}
 
 
-held = pooled(["test", "test2"])
+HELD = ["test", "test2", "test3"]
+held = pooled(HELD)
 n_held = held["rerank"]["n"]
-ad, at, at2 = d["abstention_dev"], d["abstention_test"], d["abstention_test2"]
-f1, f2 = d["faithfulness_test"], d["faithfulness_test2"]
-answered = f1["answered"] + f2["answered"]
-total = f1["n"] + f2["n"]
-gold = f1["gold_fact_in_citations"] + f2["gold_fact_in_citations"]
-verb = f1["answer_segments_verbatim_in_citations"] + f2["answer_segments_verbatim_in_citations"]
-un_ok = round(at["abstained_when_unanswerable"] * at["n_unanswerable"] + at2["abstained_when_unanswerable"] * at2["n_unanswerable"])
-un_n = at["n_unanswerable"] + at2["n_unanswerable"]
+ad = d["abstention_dev"]
+at, at2, at3 = (d["abstention_" + k] for k in HELD)
+fs = [d["faithfulness_" + k] for k in HELD]
+answered = sum(f["answered"] for f in fs)
+total = sum(f["n"] for f in fs)
+gold = sum(f["gold_fact_in_citations"] for f in fs)
+verb = sum(f["answer_segments_verbatim_in_citations"] for f in fs)
+un_ok = sum(round(a["abstained_when_unanswerable"] * a["n_unanswerable"]) for a in (at, at2, at3))
+un_n = sum(a["n_unanswerable"] for a in (at, at2, at3))
+an_ok = sum(round(a["answered_when_answerable"] * a["n_answerable"]) for a in (at, at2, at3))
 
 md = f"""# Evaluation
 
@@ -60,11 +63,12 @@ Splits:
 - **dev** ({d['questions']['dev']} questions): used only to choose the abstention threshold.
 - **test** ({d['questions']['test']} questions): written together with dev, before any result was seen.
 - **test2** ({d['questions']['test2']} questions): written after the first results on dev and test were seen, with the threshold already fixed. It was not used to change any setting.
+- **test3** ({d['questions']['test3']} questions): written later still, including five near-domain unanswerable questions (topics that appear in the documents but whose specific facts do not). Not used to change any setting.
 
 Retrieval settings (chunk size, pool size of 20, models) were fixed before evaluation and were not tuned on any split.
 A retrieval counts as a hit when a returned passage is from the right document and contains every required phrase. This measures whether the answer-bearing text was retrieved. It does not measure whether a person would find the passage well chosen.
 
-## Retrieval, held-out (test + test2, {n_held} answerable questions)
+## Retrieval, held-out (test + test2 + test3, {n_held} answerable questions)
 
 {table(held)}
 
@@ -78,11 +82,15 @@ Test2 (n={single('test2')['rerank']['n']}):
 
 {table(single('test2'))}
 
+Test3 (n={single('test3')['rerank']['n']}):
+
+{table(single('test3'))}
+
 Dev (n={single('dev')['rerank']['n']}, used for the threshold only):
 
 {table(single('dev'))}
 
-Reading the numbers: with 25 held-out questions, one question is 4 points, so small gaps are noise. The data supports these points: the cross-encoder reranker is best or tied-best on Hit@1 and MRR, dense retrieval alone is the weakest, and hybrid fusion did not clearly beat plain BM25 on this corpus. Many questions are fact lookups with distinctive terms, which favours lexical matching.
+Reading the numbers: with this many held-out questions, one question is about 3 points, so small gaps are noise. The data supports these points: the cross-encoder reranker is best or tied-best on Hit@1 and MRR, dense retrieval alone is the weakest, and hybrid fusion did not clearly beat plain BM25 on this corpus. Many questions are fact lookups with distinctive terms, which favours lexical matching.
 
 ## Abstention
 
@@ -93,6 +101,7 @@ The reranker's top score for the best passage is compared with a threshold ({ad[
 | Dev ({ad['n_answerable']} / {ad['n_unanswerable']}) | {ad['answered_when_answerable']:.2f} | {ad['abstained_when_unanswerable']:.2f} |
 | Test ({at['n_answerable']} / {at['n_unanswerable']}) | {at['answered_when_answerable']:.2f} | {at['abstained_when_unanswerable']:.2f} |
 | Test2 ({at2['n_answerable']} / {at2['n_unanswerable']}) | {at2['answered_when_answerable']:.2f} | {at2['abstained_when_unanswerable']:.2f} |
+| Test3 ({at3['n_answerable']} / {at3['n_unanswerable']}) | {at3['answered_when_answerable']:.2f} | {at3['abstained_when_unanswerable']:.2f} |
 
 On dev, one near-domain unanswerable question (Starship payload) scored higher than some answerable ones, so no single threshold separates every case. A cross-encoder score is a relevance signal, not proof that the answer is in the text. Only {un_n} held-out unanswerable questions exist, so the abstention figures are weak evidence.
 
@@ -115,4 +124,4 @@ Measured on one CPU core with a 2 GB container, warm models, 10 questions: media
 """
 (ROOT / "docs" / "evaluation.md").write_text(md)
 print({m: {k: round(v, 2) for k, v in r.items()} for m, r in held.items()})
-print("answered", answered, "/", total, "unans", un_ok, "/", un_n)
+print("answered_ok", an_ok, "answered", answered, "/", total, "unans", un_ok, "/", un_n)

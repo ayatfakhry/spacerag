@@ -22,16 +22,16 @@ Sources and download links are in `corpus/manifest.json`. The PDFs are not store
 
 ## Results
 
-Measured on 39 answerable and 11 unanswerable hand-written questions. The abstention threshold was chosen on a dev split. The numbers below are for 25 held-out answerable questions that were not used to set any parameter:
+Measured on 52 answerable and 16 unanswerable hand-written questions. The abstention threshold was chosen on a dev split. The numbers below are for 38 held-out answerable questions that were not used to set any parameter:
 
 | Retriever | Hit@1 | Hit@5 | MRR@5 |
 |---|---|---|---|
-| BM25 | 0.80 | 0.96 | 0.86 |
-| Dense | 0.64 | 0.88 | 0.74 |
-| Hybrid (RRF) | 0.72 | 0.92 | 0.82 |
-| Hybrid + rerank | 0.80 | 0.96 | 0.88 |
+| BM25 | 0.79 | 0.95 | 0.86 |
+| Dense | 0.68 | 0.92 | 0.78 |
+| Hybrid (RRF) | 0.74 | 0.95 | 0.84 |
+| Hybrid + rerank | 0.79 | 0.97 | 0.88 |
 
-On the held-out questions, the service answered 24 of 25 answerable ones and declined all 7 unanswerable ones. For every answered question the cited passages contained the required fact, and each quoted segment appeared verbatim in a cited passage. The set is small, so these figures are indicative only. BM25 is a strong baseline on this corpus, and the reranker adds a little at the top of the list. The full tables, method and limits are in [docs/evaluation.md](docs/evaluation.md).
+On the held-out questions, the service answered 37 of 38 answerable ones and declined all 12 unanswerable ones, including 5 near-domain questions whose topic appears in the documents but whose specific fact does not. For every answered question the cited passages contained the required fact, and each quoted segment appeared verbatim in a cited passage. The set is still small, so these figures are indicative only. BM25 is a strong baseline on this corpus, and the reranker adds a little at the top of the list. The full tables, method and limits are in [docs/evaluation.md](docs/evaluation.md).
 
 A small web page at `/` lets you type a question and shows the answer with its sources.
 

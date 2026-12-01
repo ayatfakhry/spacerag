@@ -4,7 +4,7 @@ All numbers come from `python scripts/run_eval.py` (raw output in `docs/results.
 
 ## Question set
 
-`eval/questions.jsonl` has 39 answerable questions and 11 unanswerable ones, written by hand from passages in the five documents.
+`eval/questions.jsonl` has 52 answerable questions and 16 unanswerable ones, written by hand from passages in the five documents.
 Each answerable question lists the phrase(s) that must appear in a passage for it to count as a correct retrieval, and the document that passage must come from.
 The unanswerable questions are about spaceflight topics the documents do not cover (for example a Starship payload figure or an ECSS standard) or are off-topic.
 
@@ -13,18 +13,19 @@ Splits:
 - **dev** (18 questions): used only to choose the abstention threshold.
 - **test** (19 questions): written together with dev, before any result was seen.
 - **test2** (13 questions): written after the first results on dev and test were seen, with the threshold already fixed. It was not used to change any setting.
+- **test3** (18 questions): written later still, including five near-domain unanswerable questions (topics that appear in the documents but whose specific facts do not). Not used to change any setting.
 
 Retrieval settings (chunk size, pool size of 20, models) were fixed before evaluation and were not tuned on any split.
 A retrieval counts as a hit when a returned passage is from the right document and contains every required phrase. This measures whether the answer-bearing text was retrieved. It does not measure whether a person would find the passage well chosen.
 
-## Retrieval, held-out (test + test2, 25 answerable questions)
+## Retrieval, held-out (test + test2 + test3, 38 answerable questions)
 
 | Retriever | Hit@1 | Hit@5 | MRR@5 |
 |---|---|---|---|
-| BM25 (lexical) | 0.80 | 0.96 | 0.86 |
-| Dense (bge-small-en-v1.5) | 0.64 | 0.88 | 0.74 |
-| Hybrid (BM25 + dense, RRF) | 0.72 | 0.92 | 0.82 |
-| Hybrid + cross-encoder rerank | 0.80 | 0.96 | 0.88 |
+| BM25 (lexical) | 0.79 | 0.95 | 0.86 |
+| Dense (bge-small-en-v1.5) | 0.68 | 0.92 | 0.78 |
+| Hybrid (BM25 + dense, RRF) | 0.74 | 0.95 | 0.84 |
+| Hybrid + cross-encoder rerank | 0.79 | 0.97 | 0.88 |
 
 By split:
 
@@ -46,6 +47,15 @@ Test2 (n=10):
 | Hybrid (BM25 + dense, RRF) | 0.70 | 1.00 | 0.85 |
 | Hybrid + cross-encoder rerank | 0.90 | 1.00 | 0.95 |
 
+Test3 (n=13):
+
+| Retriever | Hit@1 | Hit@5 | MRR@5 |
+|---|---|---|---|
+| BM25 (lexical) | 0.77 | 0.92 | 0.85 |
+| Dense (bge-small-en-v1.5) | 0.77 | 1.00 | 0.87 |
+| Hybrid (BM25 + dense, RRF) | 0.77 | 1.00 | 0.87 |
+| Hybrid + cross-encoder rerank | 0.77 | 1.00 | 0.88 |
+
 Dev (n=14, used for the threshold only):
 
 | Retriever | Hit@1 | Hit@5 | MRR@5 |
@@ -55,7 +65,7 @@ Dev (n=14, used for the threshold only):
 | Hybrid (BM25 + dense, RRF) | 0.79 | 0.93 | 0.85 |
 | Hybrid + cross-encoder rerank | 0.86 | 1.00 | 0.93 |
 
-Reading the numbers: with 25 held-out questions, one question is 4 points, so small gaps are noise. The data supports these points: the cross-encoder reranker is best or tied-best on Hit@1 and MRR, dense retrieval alone is the weakest, and hybrid fusion did not clearly beat plain BM25 on this corpus. Many questions are fact lookups with distinctive terms, which favours lexical matching.
+Reading the numbers: with this many held-out questions, one question is about 3 points, so small gaps are noise. The data supports these points: the cross-encoder reranker is best or tied-best on Hit@1 and MRR, dense retrieval alone is the weakest, and hybrid fusion did not clearly beat plain BM25 on this corpus. Many questions are fact lookups with distinctive terms, which favours lexical matching.
 
 ## Abstention
 
@@ -66,13 +76,14 @@ The reranker's top score for the best passage is compared with a threshold (3.07
 | Dev (14 / 4) | 1.00 | 0.75 |
 | Test (15 / 4) | 0.93 | 1.00 |
 | Test2 (10 / 3) | 1.00 | 1.00 |
+| Test3 (13 / 5) | 1.00 | 1.00 |
 
-On dev, one near-domain unanswerable question (Starship payload) scored higher than some answerable ones, so no single threshold separates every case. A cross-encoder score is a relevance signal, not proof that the answer is in the text. Only 7 held-out unanswerable questions exist, so the abstention figures are weak evidence.
+On dev, one near-domain unanswerable question (Starship payload) scored higher than some answerable ones, so no single threshold separates every case. A cross-encoder score is a relevance signal, not proof that the answer is in the text. Only 12 held-out unanswerable questions exist, so the abstention figures are weak evidence.
 
 ## Answer faithfulness (held-out)
 
 The default generator is extractive: it returns verbatim segments from the retrieved passages.
-Of 25 answerable held-out questions, 24 were answered and the rest abstained. For all 24, the required fact appeared in the cited passages (24/24), and every quoted segment of the answer was found verbatim in a cited passage (24/24).
+Of 38 answerable held-out questions, 37 were answered and the rest abstained. For all 37, the required fact appeared in the cited passages (37/37), and every quoted segment of the answer was found verbatim in a cited passage (37/37).
 This checks citation support, which an extractive generator gets almost by construction. It does not show that the quoted segment is the best answer to the question.
 
 ## Latency and memory

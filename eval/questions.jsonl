@@ -48,3 +48,21 @@
 {"id":"t11","split":"test2","q":"What was the spatial resolution of the GOES-R Advanced Baseline Imager?","doc":null,"must":[]}
 {"id":"t12","split":"test2","q":"How many GPS III satellites has the Space Force launched?","doc":null,"must":[]}
 {"id":"t13","split":"test2","q":"What is the orbital period of a Molniya orbit?","doc":null,"must":[]}
+{"id":"v01","split":"test3","q":"What specific energy do the latest lithium-ion cells reach according to the small spacecraft power chapter?","doc":"nasa-soa","must":["well over 150 wh kg-1"]}
+{"id":"v02","split":"test3","q":"Do battery cells show significant damage from radiation?","doc":"nasa-soa","must":["do not typically show significant damage or capacity losses due to radiation"]}
+{"id":"v03","split":"test3","q":"Which radiation-hardened processors are named for command and data handling on small spacecraft?","doc":"nasa-soa","must":["cobham gr740"]}
+{"id":"v04","split":"test3","q":"Which technologies count as passive thermal control for CubeSats?","doc":"nasa-soa","must":["heat pipes, sunshades, thermal straps"]}
+{"id":"v05","split":"test3","q":"What propulsion system did MarCO use for its trajectory correction maneuvers?","doc":"nasa-soa","must":["r236fa cold gas propulsion system developed by vacco"]}
+{"id":"v06","split":"test3","q":"What are the methods of validation?","doc":"nasa-sehb","must":["test, demonstration, inspection, and analysis"]}
+{"id":"v07","split":"test3","q":"What does the System Integration Review ensure?","doc":"nasa-sehb","must":["ensures segments, components, and subsystems are on schedule to be integrated"]}
+{"id":"v08","split":"test3","q":"At which key decision point is the Agency Baseline Commitment established?","doc":"nasa-pmhb","must":["established at approval for implementation, kdp c"]}
+{"id":"v09","split":"test3","q":"Which board evaluates Category 2 and 3 projects in support of KDPs?","doc":"nasa-pmhb","must":["governing pmc for category 2 and 3 projects, the dpmc"]}
+{"id":"v10","split":"test3","q":"At which review does the as-deployed configuration baseline occur?","doc":"nasa-sehb","must":["as-deployed baseline occurs at the orr"]}
+{"id":"v11","split":"test3","q":"What does the Risk-Informed Selection Report document?","doc":"nasa-rmhb","must":["documents the rationale for selection of the selected alternative"]}
+{"id":"v12","split":"test3","q":"How does the radiation handbook describe the high current state in single event latchup?","doc":"nasa-eee","must":["high current state of a device owing to the parasitic feedback circuit"]}
+{"id":"v13","split":"test3","q":"How is the total ionizing dose at a point in a device related to fluence and LET?","doc":"nasa-eee","must":["dose is equal to the fluence times the let"]}
+{"id":"w01","split":"test3","q":"What is the technology readiness level of the Orion heat shield?","doc":null,"must":[]}
+{"id":"w02","split":"test3","q":"What is the cost cap for a NASA Discovery class mission?","doc":null,"must":[]}
+{"id":"w03","split":"test3","q":"How does Europa Clipper protect its electronics from Jupiter radiation?","doc":null,"must":[]}
+{"id":"w04","split":"test3","q":"What ITU power flux density limit applies to S-band downlinks?","doc":null,"must":[]}
+{"id":"w05","split":"test3","q":"What is the ground sampling distance of the Landsat 9 sensor?","doc":null,"must":[]}

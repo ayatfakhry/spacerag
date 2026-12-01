@@ -44,16 +44,19 @@ def main() -> None:
     dev = [q for q in qs if q["split"] == "dev"]
     test = [q for q in qs if q["split"] == "test"]
     test2 = [q for q in qs if q["split"] == "test2"]
-    out = {"questions": {"dev": len(dev), "test": len(test), "test2": len(test2)}, "retrieval": {}}
-    for split_name, split in (("dev", dev), ("test", test), ("test2", test2)):
+    test3 = [q for q in qs if q["split"] == "test3"]
+    out = {"questions": {"dev": len(dev), "test": len(test), "test2": len(test2), "test3": len(test3)}, "retrieval": {}}
+    for split_name, split in (("dev", dev), ("test", test), ("test2", test2), ("test3", test3)):
         out["retrieval"][split_name] = [retrieval_metrics(index, split, m) for m in ("bm25", "dense", "hybrid", "rerank")]
     threshold = pick_threshold(best_scores(index, dev))
     out["abstention_dev"] = abstention_metrics(best_scores(index, dev), threshold)
     out["abstention_test"] = abstention_metrics(best_scores(index, test), threshold)
     out["abstention_test2"] = abstention_metrics(best_scores(index, test2), threshold)
+    out["abstention_test3"] = abstention_metrics(best_scores(index, test3), threshold)
     assistant = Assistant(index, threshold=threshold)
     out["faithfulness_test"] = answer_faithfulness(assistant, test)
     out["faithfulness_test2"] = answer_faithfulness(assistant, test2)
+    out["faithfulness_test3"] = answer_faithfulness(assistant, test3)
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "results.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
