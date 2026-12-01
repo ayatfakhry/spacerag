@@ -56,7 +56,7 @@ Optional LLM generation: set `SPACERAG_LLM_BASE_URL`, `SPACERAG_LLM_MODEL` and `
 ## Tests and evaluation
 
 ```bash
-pytest -q                    # 24 tests, no model download needed
+pytest -q                    # 25 tests, no model download needed
 python scripts/run_eval.py   # re-runs the evaluation, writes docs/results.json
 ```
 

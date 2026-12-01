@@ -78,3 +78,10 @@ def test_long_table_sentence_is_windowed():
     wins = _windows(long)
     assert all(len(w.split()) <= 40 for w in wins) and "w129" in wins[-1].split()
     assert _windows("short sentence") == ["short sentence"]
+
+
+def test_overlap_detects_repeated_text():
+    from spacerag.answer import _overlap
+
+    assert _overlap("a b c d e", "a b c d x") == 0.8
+    assert _overlap("a b", "c d") == 0

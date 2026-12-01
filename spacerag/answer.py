@@ -78,6 +78,12 @@ def _windows(sentence: str, size: int = 40, stride: int = 20) -> list[str]:
     return [" ".join(words[i : i + size]) for i in range(0, len(words) - size + stride, stride)]
 
 
+def _overlap(a: str, b: str) -> float:
+    """Share of the smaller word set that also appears in the other (catches overlapping chunks)."""
+    wa, wb = set(a.lower().split()), set(b.lower().split())
+    return len(wa & wb) / max(1, min(len(wa), len(wb)))
+
+
 def valid_citations(text: str, n_passages: int) -> bool:
     """A generated answer is accepted only if it cites at least one passage and cites nothing that does not exist."""
     refs = {int(m) for m in re.findall(r"\[(\d+)\]", text)}
@@ -106,7 +112,7 @@ class Assistant:
         scores = self.index.reranker.score(question, sentences)
         chosen, seen = [], set()
         for _, i in sorted(zip(scores, range(len(sentences))), reverse=True):
-            if origin[i] in seen:
+            if origin[i] in seen or any(_overlap(sentences[i], sentences[j]) > 0.6 for j in chosen):
                 continue
             seen.add(origin[i])
             chosen.append(i)
