@@ -17,7 +17,7 @@ Sources and download links are in `corpus/manifest.json`. The PDFs are not store
 1. **Ingest.** `pdftotext` extracts each page. Tables of contents and near-empty pages are dropped. Pages are cut into overlapping chunks of about 150 words that keep their document and page number.
 2. **Retrieve.** BM25 and dense embeddings (BAAI/bge-small-en-v1.5, run with ONNX, no GPU) each return 20 candidates. They are merged with reciprocal rank fusion, then a cross-encoder (ms-marco-MiniLM-L-6) reorders them.
 3. **Decide.** If the best reranker score is below a threshold chosen on a dev set, the service abstains.
-4. **Answer.** The default generator quotes the best passages from the top results, with `[n]` markers that point to the citation list. If you set an OpenAI-compatible endpoint, an LLM writes the answer from the numbered passages instead. Its answer is accepted only if it cites existing passages; otherwise the quoted answer is returned. It can also abstain.
+4. **Answer.** The default generator quotes the best passages from the top results, with `[n]` markers that point to the citation list. If you set an chat-completions-compatible endpoint, an LLM writes the answer from the numbered passages instead. Its answer is accepted only if it cites existing passages; otherwise the quoted answer is returned. It can also abstain.
 5. **Serve.** A FastAPI app with `/ask`, `/search` and `/health`. Each request logs one JSON line with latency and whether it abstained.
 
 ## Results

@@ -35,7 +35,7 @@ class Answer:
 
 
 class LLMClient:
-    """Minimal OpenAI-compatible chat client (any server exposing /v1/chat/completions)."""
+    """Minimal chat-completions-compatible chat client (any server exposing /v1/chat/completions)."""
 
     def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 60.0):
         self.base_url, self.api_key, self.model, self.timeout = base_url.rstrip("/"), api_key, model, timeout
