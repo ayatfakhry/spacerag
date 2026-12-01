@@ -85,3 +85,9 @@ def test_overlap_detects_repeated_text():
 
     assert _overlap("a b c d e", "a b c d x") == 0.8
     assert _overlap("a b", "c d") == 0
+
+
+def test_demo_page_served(index):
+    with TestClient(create_app(Assistant(index, threshold=1.0))) as client:
+        r = client.get("/")
+        assert r.status_code == 200 and "Ask NASA technical documents" in r.text

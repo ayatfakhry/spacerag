@@ -35,3 +35,16 @@
 {"id":"u06","split":"test","q":"What is the budget of the Indian Space Research Organisation for 2026?","doc":null,"must":[]}
 {"id":"u07","split":"dev","q":"Who won the 2022 FIFA World Cup?","doc":null,"must":[]}
 {"id":"u08","split":"test","q":"What is the CNSA Tiangong station orbital inclination?","doc":null,"must":[]}
+{"id":"t01","split":"test2","q":"What range of LET can the NSRL gold beam simulate?","doc":"nasa-eee","must":["24-86"]}
+{"id":"t02","split":"test2","q":"How much does shielding reduce the galactic cosmic ray spectrum?","doc":"nasa-eee","must":["attenuates the spectrum only slightly"]}
+{"id":"t03","split":"test2","q":"Why are high energy heavy ions needed to test electronic parts?","doc":"nasa-eee","must":["required to test electronic parts for deep space environments"]}
+{"id":"t04","split":"test2","q":"When should the Mission Concept Review be completed relative to Phase A?","doc":"nasa-sehb","must":["completed prior to entering the concept development phase"]}
+{"id":"t05","split":"test2","q":"What is the purpose of the SEMP?","doc":"nasa-sehb","must":["provide the basis for implementing and communicating the technical effort"]}
+{"id":"t06","split":"test2","q":"What responsibilities does an individual raising a Formal Dissent have?","doc":"nasa-pmhb","must":["be knowledgeable of the formal dissent process"]}
+{"id":"t07","split":"test2","q":"How close did the CPOD CubeSats get to each other during rendezvous?","doc":"nasa-soa","must":["from 997 km to a minimum of 0.36 km"]}
+{"id":"t08","split":"test2","q":"Which two NASA networks were combined into the Near Space Network and when?","doc":"nasa-soa","must":["october of 2020"]}
+{"id":"t09","split":"test2","q":"What does the handbook say about win-win design trade studies?","doc":"nasa-sehb","must":["win-win"]}
+{"id":"t10","split":"test2","q":"Which review prepares robotic space flight programs for launch, in place of the Flight Readiness Review?","doc":"nasa-pmhb","must":["mission readiness review (mrr) (for robotic"]}
+{"id":"t11","split":"test2","q":"What was the spatial resolution of the GOES-R Advanced Baseline Imager?","doc":null,"must":[]}
+{"id":"t12","split":"test2","q":"How many GPS III satellites has the Space Force launched?","doc":null,"must":[]}
+{"id":"t13","split":"test2","q":"What is the orbital period of a Molniya orbit?","doc":null,"must":[]}

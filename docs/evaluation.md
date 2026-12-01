@@ -1,17 +1,34 @@
 # Evaluation
 
-All numbers come from `python scripts/run_eval.py` (output in `docs/results.json`).
+All numbers come from `python scripts/run_eval.py` (raw output in `docs/results.json`) and `python scripts/make_report.py`.
 
 ## Question set
 
-`eval/questions.jsonl` has 29 answerable questions and 8 unanswerable ones, written by hand from passages in the five documents.
+`eval/questions.jsonl` has 39 answerable questions and 11 unanswerable ones, written by hand from passages in the five documents.
 Each answerable question lists the phrase(s) that must appear in a passage for it to count as a correct retrieval, and the document that passage must come from.
-The unanswerable questions are about spaceflight topics that the documents do not cover (for example a Starship payload figure or an ECSS standard) or are off-topic.
-Questions are split into a dev set (18) and a test set (19). The abstention threshold was chosen on dev only and then applied unchanged to test.
+The unanswerable questions are about spaceflight topics the documents do not cover (for example a Starship payload figure or an ECSS standard) or are off-topic.
 
+Splits:
+
+- **dev** (18 questions): used only to choose the abstention threshold.
+- **test** (19 questions): written together with dev, before any result was seen.
+- **test2** (13 questions): written after the first results on dev and test were seen, with the threshold already fixed. It was not used to change any setting.
+
+Retrieval settings (chunk size, pool size of 20, models) were fixed before evaluation and were not tuned on any split.
 A retrieval counts as a hit when a returned passage is from the right document and contains every required phrase. This measures whether the answer-bearing text was retrieved. It does not measure whether a person would find the passage well chosen.
 
-## Retrieval (test set, n=15 answerable)
+## Retrieval, held-out (test + test2, 25 answerable questions)
+
+| Retriever | Hit@1 | Hit@5 | MRR@5 |
+|---|---|---|---|
+| BM25 (lexical) | 0.80 | 0.96 | 0.86 |
+| Dense (bge-small-en-v1.5) | 0.64 | 0.88 | 0.74 |
+| Hybrid (BM25 + dense, RRF) | 0.72 | 0.92 | 0.82 |
+| Hybrid + cross-encoder rerank | 0.80 | 0.96 | 0.88 |
+
+By split:
+
+Test (n=15):
 
 | Retriever | Hit@1 | Hit@5 | MRR@5 |
 |---|---|---|---|
@@ -20,7 +37,16 @@ A retrieval counts as a hit when a returned passage is from the right document a
 | Hybrid (BM25 + dense, RRF) | 0.73 | 0.87 | 0.80 |
 | Hybrid + cross-encoder rerank | 0.73 | 0.93 | 0.83 |
 
-Dev set (n=14), used for choosing the threshold only:
+Test2 (n=10):
+
+| Retriever | Hit@1 | Hit@5 | MRR@5 |
+|---|---|---|---|
+| BM25 (lexical) | 0.90 | 1.00 | 0.95 |
+| Dense (bge-small-en-v1.5) | 0.70 | 0.90 | 0.78 |
+| Hybrid (BM25 + dense, RRF) | 0.70 | 1.00 | 0.85 |
+| Hybrid + cross-encoder rerank | 0.90 | 1.00 | 0.95 |
+
+Dev (n=14, used for the threshold only):
 
 | Retriever | Hit@1 | Hit@5 | MRR@5 |
 |---|---|---|---|
@@ -29,7 +55,7 @@ Dev set (n=14), used for choosing the threshold only:
 | Hybrid (BM25 + dense, RRF) | 0.79 | 0.93 | 0.85 |
 | Hybrid + cross-encoder rerank | 0.86 | 1.00 | 0.93 |
 
-Reading the numbers: with 15 test questions one question is worth about 7 points, so differences of one or two questions are noise. What the data does support: the cross-encoder reranker gives the best Hit@1 and MRR on both splits, dense retrieval alone was the weakest on test, and hybrid fusion did not clearly beat plain BM25 on this corpus. Many questions in the set are fact lookups with distinctive terms, which favours lexical matching.
+Reading the numbers: with 25 held-out questions, one question is 4 points, so small gaps are noise. The data supports these points: the cross-encoder reranker is best or tied-best on Hit@1 and MRR, dense retrieval alone is the weakest, and hybrid fusion did not clearly beat plain BM25 on this corpus. Many questions are fact lookups with distinctive terms, which favours lexical matching.
 
 ## Abstention
 
@@ -39,18 +65,19 @@ The reranker's top score for the best passage is compared with a threshold (3.07
 |---|---|---|
 | Dev (14 / 4) | 1.00 | 0.75 |
 | Test (15 / 4) | 0.93 | 1.00 |
+| Test2 (10 / 3) | 1.00 | 1.00 |
 
-On dev, one near-domain unanswerable question (Starship payload) scored higher than some answerable ones, so no single threshold separates every case. A cross-encoder score is a relevance signal, not a proof that the answer is in the text.
+On dev, one near-domain unanswerable question (Starship payload) scored higher than some answerable ones, so no single threshold separates every case. A cross-encoder score is a relevance signal, not proof that the answer is in the text. Only 7 held-out unanswerable questions exist, so the abstention figures are weak evidence.
 
-## Answer faithfulness (test set)
+## Answer faithfulness (held-out)
 
 The default generator is extractive: it returns verbatim segments from the retrieved passages.
-Of 15 answerable test questions, 14 were answered (the rest abstained). For all 14, the required fact appeared in the cited passages (14/14), and every quoted segment of the answer was found verbatim in a cited passage (14/14).
+Of 25 answerable held-out questions, 24 were answered and the rest abstained. For all 24, the required fact appeared in the cited passages (24/24), and every quoted segment of the answer was found verbatim in a cited passage (24/24).
 This checks citation support, which an extractive generator gets almost by construction. It does not show that the quoted segment is the best answer to the question.
 
 ## Latency and memory
 
-Measured on one CPU core with a 2 GB container, warm models, 10 questions: median 1.3 s per `/ask`, maximum 2.0 s, peak resident memory about 460 MB. Most of that time is the cross-encoder scoring 20 candidate passages. BM25, dense and hybrid retrieval alone take about 1, 11 and 12 ms per query.
+Measured on one CPU core with a 2 GB container, warm models, 10 questions: median 1.3 s per `/ask`, maximum 2.0 s, peak resident memory about 460 MB. Most of the time is the cross-encoder scoring 20 candidate passages. BM25, dense and hybrid retrieval alone take about 1, 11 and 12 ms per query.
 
 ## Limits
 

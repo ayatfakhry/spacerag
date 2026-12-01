@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spacerag: ask NASA technical documents</title>
+<style>
+  :root { --ink:#16222e; --muted:#5b6b7a; --line:#d9e1e8; --accent:#0b5c78; --bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 24px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; padding:12px 14px; font:inherit; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { padding:12px 20px; font:inherit; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .chips { margin:14px 0 26px; display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { font-size:14px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:#fff; cursor:pointer; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  .abstain { border-left:4px solid #b7791f; }
+  .answer { border-left:4px solid var(--accent); white-space:pre-wrap; }
+  .meta { color:var(--muted); font-size:13px; margin-top:10px; }
+  ol.cites { padding-left:20px; margin:0; }
+  ol.cites li { margin-bottom:12px; }
+  .src { font-weight:600; font-size:14px; }
+  .snip { color:var(--muted); font-size:14px; }
+  footer { color:var(--muted); font-size:13px; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask NASA technical documents</h1>
+  <p class="lead">Answers are quoted from five public NASA handbooks and reports, with the document and PDF page. If the documents do not support an answer, the system says so.</p>
+  <form id="f">
+    <input id="q" autocomplete="off" placeholder="For example: What is the purpose of a Preliminary Design Review?" required minlength="3">
+    <button id="go">Ask</button>
+  </form>
+  <div class="chips" id="chips"></div>
+  <div id="out"></div>
+  <footer>Documents: NASA Systems Engineering Handbook, Space Flight Program and Project Management Handbook, Risk Management Handbook v2 (Part 1), Small Spacecraft State-of-the-Art 2025, Radiation EEE Parts Certification Handbook.</footer>
+</main>
+<script>
+const examples = [
+  "What is the purpose of a Preliminary Design Review?",
+  "What pointing knowledge do star trackers provide?",
+  "What does verification testing relate back to?",
+  "What is a Single Event Functional Interrupt?",
+  "Who won the 2022 FIFA World Cup?"
+];
+const out = document.getElementById("out"), q = document.getElementById("q"), go = document.getElementById("go");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+for (const e of examples) {
+  const b = document.createElement("span"); b.className = "chip"; b.textContent = e;
+  b.onclick = () => { q.value = e; ask(); };
+  document.getElementById("chips").appendChild(b);
+}
+async function ask() {
+  go.disabled = true; out.innerHTML = '<div class="card">Searching the documents...</div>';
+  try {
+    const r = await fetch("ask", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({question:q.value})});
+    if (!r.ok) throw new Error("request failed (" + r.status + ")");
+    const d = await r.json();
+    let html = '<div class="card ' + (d.abstained ? "abstain" : "answer") + '">' + esc(d.answer) +
+      '<div class="meta">' + Math.round(d.timings_ms.total) + ' ms, ' + d.generator + ' generator</div></div>';
+    if (d.citations.length) {
+      html += '<div class="card"><ol class="cites">' + d.citations.map(c =>
+        '<li><div class="src">[' + c.n + '] ' + esc(c.doc_title) + ', PDF page ' + c.page + ' <span class="snip">(relevance ' + c.score + ')</span></div>' +
+        '<div class="snip">' + esc(c.excerpt) + '...</div></li>').join("") + '</ol></div>';
+    }
+    out.innerHTML = html;
+  } catch (e) { out.innerHTML = '<div class="card abstain">' + esc(String(e)) + '</div>'; }
+  go.disabled = false;
+}
+const preset = new URLSearchParams(location.search).get("q");
+if (preset) { q.value = preset; ask(); }
+document.getElementById("f").onsubmit = e => { e.preventDefault(); ask(); };
+</script>
+</body>
+</html>

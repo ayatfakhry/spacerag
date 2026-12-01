@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from . import __version__
@@ -44,6 +45,10 @@ def create_app(assistant: Assistant | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="spacerag", version=__version__, lifespan=lifespan)
+
+    @app.get("/", include_in_schema=False)
+    def demo():
+        return FileResponse(pathlib.Path(__file__).parent / "static" / "index.html")
 
     @app.get("/health")
     def health():

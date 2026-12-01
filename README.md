@@ -18,20 +18,24 @@ Sources and download links are in `corpus/manifest.json`. The PDFs are not store
 2. **Retrieve.** BM25 and dense embeddings (BAAI/bge-small-en-v1.5, run with ONNX, no GPU) each return 20 candidates. They are merged with reciprocal rank fusion, then a cross-encoder (ms-marco-MiniLM-L-6) reorders them.
 3. **Decide.** If the best reranker score is below a threshold chosen on a dev set, the service abstains.
 4. **Answer.** The default generator quotes the best passages from the top results, with `[n]` markers that point to the citation list. If you set an chat-completions-compatible endpoint, an LLM writes the answer from the numbered passages instead. Its answer is accepted only if it cites existing passages; otherwise the quoted answer is returned. It can also abstain.
-5. **Serve.** A FastAPI app with `/ask`, `/search` and `/health`. Each request logs one JSON line with latency and whether it abstained.
+5. **Serve.** A FastAPI app with `/ask`, `/search`, `/health` and a demo page at `/`. Each request logs one JSON line with latency and whether it abstained.
 
 ## Results
 
-Measured on a hand-written set of 29 answerable and 8 unanswerable questions, split into dev and test. Test split, 15 answerable questions:
+Measured on 39 answerable and 11 unanswerable hand-written questions. The abstention threshold was chosen on a dev split. The numbers below are for 25 held-out answerable questions that were not used to set any parameter:
 
 | Retriever | Hit@1 | Hit@5 | MRR@5 |
 |---|---|---|---|
-| BM25 | 0.73 | 0.93 | 0.81 |
-| Dense | 0.60 | 0.87 | 0.71 |
-| Hybrid (RRF) | 0.73 | 0.87 | 0.80 |
-| Hybrid + rerank | 0.73 | 0.93 | 0.83 |
+| BM25 | 0.80 | 0.96 | 0.86 |
+| Dense | 0.64 | 0.88 | 0.74 |
+| Hybrid (RRF) | 0.72 | 0.92 | 0.82 |
+| Hybrid + rerank | 0.80 | 0.96 | 0.88 |
 
-On test, the service answered 14 of 15 answerable questions and declined all 4 unanswerable ones. The set is small, so these figures are indicative only. The full tables, method and limits are in [docs/evaluation.md](docs/evaluation.md).
+On the held-out questions, the service answered 24 of 25 answerable ones and declined all 7 unanswerable ones. For every answered question the cited passages contained the required fact, and each quoted segment appeared verbatim in a cited passage. The set is small, so these figures are indicative only. BM25 is a strong baseline on this corpus, and the reranker adds a little at the top of the list. The full tables, method and limits are in [docs/evaluation.md](docs/evaluation.md).
+
+A small web page at `/` lets you type a question and shows the answer with its sources.
+
+![demo](docs/demo-answer.png)
 
 ## Run it
 
@@ -56,7 +60,7 @@ Optional LLM generation: set `SPACERAG_LLM_BASE_URL`, `SPACERAG_LLM_MODEL` and `
 ## Tests and evaluation
 
 ```bash
-pytest -q                    # 25 tests, no model download needed
+pytest -q                    # 26 tests, no model download needed
 python scripts/run_eval.py   # re-runs the evaluation, writes docs/results.json
 ```
 
