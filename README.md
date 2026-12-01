@@ -2,6 +2,10 @@
 
 Question answering over public NASA technical documents. Every answer comes with citations to the document and PDF page it was taken from, and the service declines to answer when the documents do not contain enough evidence.
 
+**Live demo:** https://spacerag.onrender.com
+
+The demo runs on a free Render instance (0.1 CPU, 512 MB RAM), so expect it to be slow: an answer takes about 100 seconds. The service also sleeps after 15 minutes without traffic, so the first request after a quiet period can take another minute to wake it up, and a cold first question re-downloads the embedding models before it can answer.
+
 The corpus is five public NASA documents (about 1,500 pages):
 
 - NASA Systems Engineering Handbook (SP-2016-6105 Rev2)
@@ -69,7 +73,7 @@ python scripts/run_eval.py   # re-runs the evaluation, writes docs/results.json
 - Two-part questions are split into sub-questions only at a new question word (for example ", and what ..."). Other phrasings are answered as one query. See the multi-part results in docs/evaluation.md.
 - The default generator quotes passages. It does not summarise or combine facts across documents. The optional LLM path exists but was only tested with a stub.
 - The evaluation set is small (52 answerable, 16 unanswerable questions). Abstention is a score threshold, and it can be wrong on near-domain questions.
-- No hosted deployment is included. The Dockerfile has not been build-tested in this environment.
+- The demo runs on a free Render instance (0.1 CPU, 512 MB RAM). That is why answers take about 100 seconds and the service sleeps when idle. The same image on a larger instance is much faster; the latency is the plan, not the code.
 
 ## Notes
 
@@ -80,4 +84,4 @@ python scripts/run_eval.py   # re-runs the evaluation, writes docs/results.json
 ## Hosting on Hugging Face Spaces
 
 `deploy/huggingface/` contains a Dockerfile and Space README for a free Docker Space.
-`deploy/huggingface/prepare.sh OUTDIR` assembles the upload folder. Create a new Space with the Docker SDK, upload the folder's contents (or push them with git), and the Space builds the index during its image build. The first build takes several minutes. These files have not been built on Hugging Face from this repository yet.
+`deploy/huggingface/prepare.sh OUTDIR` assembles the upload folder. Create a new Space with the Docker SDK, upload the folder's contents (or push them with git), and the Space builds the index during its image build. The first build takes several minutes. CI builds this image on every push (`.github/workflows/docker.yml`), but it has not been uploaded to Hugging Face yet.
