@@ -7,6 +7,7 @@ import time
 from dataclasses import dataclass, field
 
 from .index import HybridIndex
+from .multipart import split_question
 from .text import split_sentences
 
 # Cross-encoder logit below which the best passage is treated as unrelated to the question.
@@ -121,6 +122,32 @@ class Assistant:
         return [sentences[i] for i in sorted(chosen)]
 
     def ask(self, question: str) -> Answer:
+        """Answer a question. A question with several parts is answered part by part."""
+        parts = split_question(question)
+        if len(parts) == 1:
+            return self._ask_one(question)
+        t0 = time.perf_counter()
+        answers = [self._ask_one(p) for p in parts]
+        supported = [(p, a) for p, a in zip(parts, answers) if not a.abstained]
+        if not supported:
+            return Answer(question, answers[0].answer, True, [], {"total": (time.perf_counter() - t0) * 1000})
+        citations: list[Citation] = []
+        lines: list[str] = []
+        for p, a in zip(parts, answers):
+            if a.abstained:
+                lines.append(f"{p} The indexed documents do not contain enough evidence for this part.")
+                continue
+            offset = len(citations)
+            body = re.sub(r"\[(\d+)\]", lambda m: f"[{int(m.group(1)) + offset}]", a.answer)
+            for c in a.citations:
+                citations.append(Citation(c.n + offset, c.doc_id, c.doc_title, c.page, c.score, c.excerpt))
+            lines.append(f"{p} {body}")
+        total = (time.perf_counter() - t0) * 1000
+        return Answer(question, "\n\n".join(lines), False, citations,
+                      {"retrieval": sum(a.timings_ms.get("retrieval", 0) for a in answers), "total": total},
+                      answers[0].generator)
+
+    def _ask_one(self, question: str) -> Answer:
         t0 = time.perf_counter()
         hits = self.index.search(question, k=self.top_k, mode="rerank")
         t1 = time.perf_counter()

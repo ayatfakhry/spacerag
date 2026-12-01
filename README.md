@@ -60,13 +60,13 @@ Optional LLM generation: set `SPACERAG_LLM_BASE_URL`, `SPACERAG_LLM_MODEL` and `
 ## Tests and evaluation
 
 ```bash
-pytest -q                    # 26 tests, no model download needed
+pytest -q                    # 34 tests, no model download needed
 python scripts/run_eval.py   # re-runs the evaluation, writes docs/results.json
 ```
 
 ## Known limitations
 
-- Questions with two parts ("what is X and how does Y work") are answered as one query, so the quote usually covers only one part.
+- Two-part questions are split into sub-questions only at a new question word (for example ", and what ..."). Other phrasings are answered as one query. See the multi-part results in docs/evaluation.md.
 - The default generator quotes passages. It does not summarise or combine facts across documents. The optional LLM path exists but was only tested with a stub.
 - The evaluation set is small (52 answerable, 16 unanswerable questions). Abstention is a score threshold, and it can be wrong on near-domain questions.
 - No hosted deployment is included. The Dockerfile has not been build-tested in this environment.
@@ -76,3 +76,8 @@ python scripts/run_eval.py   # re-runs the evaluation, writes docs/results.json
 - ONNX Runtime grows memory quickly with variable-length inputs. The code turns off its CPU arena, and the Dockerfile sets malloc limits, so the service stays near 500 MB.
 - Page numbers are PDF page indexes, not the printed page labels.
 - The documents are US Government works. This project is MIT licensed.
+
+## Hosting on Hugging Face Spaces
+
+`deploy/huggingface/` contains a Dockerfile and Space README for a free Docker Space.
+`deploy/huggingface/prepare.sh OUTDIR` assembles the upload folder. Create a new Space with the Docker SDK, upload the folder's contents (or push them with git), and the Space builds the index during its image build. The first build takes several minutes. These files have not been built on Hugging Face from this repository yet.

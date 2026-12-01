@@ -111,3 +111,16 @@ Held-out (38 answerable questions):
 | Hybrid + cross-encoder rerank | 0.79 / 0.88 | 0.79 / 0.88 |
 
 Headers did not help: BM25, dense and hybrid were slightly worse, and the reranked result was unchanged. A likely reason is that heading detection from extracted PDF text is noisy and the headings repeat words already in the passages. The default index therefore stays plain. The option is kept in the code so the result can be reproduced.
+
+## Multi-part questions
+
+Questions that ask for two things ("What is X, and what is Y?") are split at the second question word, and each part is retrieved and answered on its own. The answer then carries one quoted block per part with merged citations. If one part has no support, the answer says so for that part and still answers the other.
+
+`eval/multipart.jsonl` has 8 two-part questions, each built from two facts that single-question tests already verified. A question passes when the cited passages contain both facts.
+
+| Mode | Both parts in the cited passages | At least one part | Mean time per question |
+|---|---|---|---|
+| Whole question as one query | 3 / 8 | 8 / 8 | 1904 ms |
+| Split into parts | 7 / 8 | 8 / 8 | 3216 ms |
+
+Eight questions is a small set, and they were written after the splitter was designed, so read this as a sanity check that splitting helps, not as a measured rate. The cost is time: each part runs its own retrieval and rerank. The splitter only recognises a new question word after a comma, semicolon or "and"; other phrasings are answered as one query.

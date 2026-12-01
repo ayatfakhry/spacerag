@@ -1,0 +1,14 @@
+{
+  "single query": {
+    "n": 8,
+    "both_parts_in_citations": 3,
+    "at_least_one_part": 8,
+    "mean_ms": 1904
+  },
+  "split into parts": {
+    "n": 8,
+    "both_parts_in_citations": 7,
+    "at_least_one_part": 8,
+    "mean_ms": 3216
+  }
+}
